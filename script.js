@@ -58,7 +58,7 @@ form.addEventListener("submit", (event) => {
   };
 
   saveRequests([request, ...requests]);
-  output.textContent = `${sport} ${gloveType} request added for ${customerName}: ${position}, ${closeStyle}. It is now visible on the owner dashboard.`;
+  output.textContent = `${sport} ${gloveType} request preview saved for ${customerName}: ${position}, ${closeStyle}. It is visible on the owner dashboard in this browser.`;
   output.classList.add("is-visible");
   form.reset();
 });
