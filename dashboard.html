@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Dashboard | Butter Pocket Glove Co.</title>
+    <meta
+      name="description"
+      content="Owner dashboard for Butter Pocket Glove Co. request tracking."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="dashboard-page is-locked">
+    <section class="dashboard-lock" id="dashboardLock" aria-labelledby="lock-title">
+      <form class="dashboard-lock-card" id="dashboardLockForm">
+        <span class="brand-mark">BP</span>
+        <p class="eyebrow">Owner access</p>
+        <h1 id="lock-title">Enter the dashboard code.</h1>
+        <label>
+          Code
+          <input
+            name="dashboardCode"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Enter code"
+          />
+        </label>
+        <button class="button primary" type="submit">Unlock dashboard</button>
+        <output id="dashboardLockMessage" aria-live="polite"></output>
+        <a href="./index.html">Back to website</a>
+      </form>
+    </section>
+    <header class="site-header dashboard-header">
+      <a class="brand" href="./index.html" aria-label="Butter Pocket home">
+        <span class="brand-mark">BP</span>
+        <span>
+          <strong>Owner Dashboard</strong>
+          <small>Butter Pocket Glove Co.</small>
+        </span>
+      </a>
+      <nav aria-label="Dashboard navigation">
+        <a href="./index.html">Website</a>
+        <a href="#requests">Requests</a>
+      </nav>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="dashboard-hero" aria-labelledby="dashboard-title">
+        <div>
+          <p class="eyebrow">Live request board</p>
+          <h1 id="dashboard-title">Track glove break-ins from request to shipped.</h1>
+          <p>
+            This dashboard updates from the website request form and keeps the
+            latest records saved in this browser.
+          </p>
+        </div>
+        <div class="dashboard-actions">
+          <button class="button primary" id="exportCsv" type="button">Export CSV</button>
+          <button class="button quiet" id="clearCompleted" type="button">Clear completed</button>
+          <button class="button quiet" id="lockDashboard" type="button">Lock dashboard</button>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="Dashboard totals">
+        <article class="metric-card">
+          <span>Total requests</span>
+          <strong id="totalRequests">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>New</span>
+          <strong id="newRequests">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>In progress</span>
+          <strong id="activeRequests">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Estimated value</span>
+          <strong id="estimatedValue">$0</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-panel" aria-labelledby="pipeline-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Pipeline</p>
+            <h2 id="pipeline-title">Work by status</h2>
+          </div>
+          <p id="lastUpdated">Waiting for requests</p>
+        </div>
+        <div class="pipeline-bars" id="pipelineBars"></div>
+      </section>
+
+      <section id="requests" class="dashboard-panel" aria-labelledby="requests-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Requests</p>
+            <h2 id="requests-title">Customer glove list</h2>
+          </div>
+          <label class="filter-control">
+            Filter
+            <select id="statusFilter">
+              <option value="All">All</option>
+              <option value="New">New</option>
+              <option value="Checked in">Checked in</option>
+              <option value="In progress">In progress</option>
+              <option value="Ready to ship">Ready to ship</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div class="request-table-wrap">
+          <table class="request-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Glove</th>
+                <th>Details</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+          <p class="empty-state" id="emptyState">
+            No requests yet. Submit the form on the website and this board will
+            update.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./dashboard.js"></script>
+  </body>
+</html>
